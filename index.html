@@ -1,143 +1,566 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>🚨 TEST FOR SANU 🚨</title>
-    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Luckiest+Guy&display=swap" rel="stylesheet">
-    <style>
-        body {
-            margin: 0; padding: 0;
-            display: flex; flex-direction: column;
-            align-items: center; justify-content: center;
-            height: 100vh; width: 100vw;
-            background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
-            background-size: 400% 400%;
-            animation: gradient 10s ease infinite;
-            /* Using 'Luckiest Guy' for the main vibe */
-            font-family: 'Luckiest Guy', cursive;
-            overflow: hidden;
-            position: relative;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fce5f2">
+<title>A Magical Surprise for Sanu Ji 💗</title>
 
-        @keyframes gradient {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Playfair+Display:wght@700;800&display=swap');
 
-        h1 {
-            font-size: clamp(2rem, 10vw, 4.5rem);
-            color: white;
-            /* Classic Meme Text Effect: Thick Black Outline */
-            text-shadow: 
-                -3px -3px 0 #000,  
-                 3px -3px 0 #000,
-                -3px  3px 0 #000,
-                 3px  3px 0 #000,
-                 5px  5px 15px rgba(0,0,0,0.5);
-            text-align: center;
-            padding: 20px;
-            letter-spacing: 2px;
-            z-index: 1;
-            pointer-events: none;
-        }
+:root {
+  --pink:#ff6f9f;
+  --deep-pink:#e94e91;
+  --purple:#9672f5;
+  --ink:#49364f;
+}
 
-        button {
-            padding: 15px 35px;
-            font-size: 24px;
-            font-family: 'Bangers', cursive; /* Different font for buttons */
-            cursor: pointer;
-            border: 5px solid black;
-            border-radius: 15px;
-            position: fixed;
-            transition: all 0.1s ease;
-            box-shadow: 8px 8px 0px rgba(0,0,0,0.3);
-            touch-action: none;
-            letter-spacing: 1px;
-        }
+* { box-sizing:border-box; }
 
-        #yesBtn {
-            background-color: #4CAF50;
-            color: white;
-            top: 60%; left: 20%;
-            z-index: 1000;
-        }
+body {
+  margin:0;
+  min-height:100vh;
+  font-family:'Nunito',sans-serif;
+  color:var(--ink);
+  display:grid;
+  place-items:center;
+  overflow-x:hidden;
+  background:linear-gradient(-45deg,#ffe0ed,#e9ddff,#fff0dc,#fbdcf0);
+  background-size:400% 400%;
+  animation:bgMove 14s ease infinite;
+}
 
-        #noBtn {
-            background-color: #f44336;
-            color: white;
-            top: 60%; right: 20%;
-        }
+@keyframes bgMove {
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
 
-        #memeOverlay {
-            display: none; position: fixed; top: 0; left: 0;
-            width: 100%; height: 100%; background: rgba(0,0,0,0.95);
-            flex-direction: column; align-items: center; justify-content: center; z-index: 2000;
-        }
+body::before {
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  opacity:.35;
+  background-image:radial-gradient(#fff 1.2px,transparent 1.2px);
+  background-size:28px 28px;
+  animation:twinkle 4s ease-in-out infinite alternate;
+}
 
-        #memeOverlay img { 
-            max-width: 85%; 
-            border: 6px solid white; 
-            border-radius: 20px;
-            box-shadow: 0 0 30px rgba(255,255,255,0.2);
-        }
+@keyframes twinkle {
+  from{opacity:.15}
+  to{opacity:.55}
+}
 
-        #memeOverlay h2 { 
-            font-family: 'Luckiest Guy', cursive;
-            color: yellow; 
-            font-size: 3rem; 
-            text-align: center;
-            text-shadow: 3px 3px 0 #000;
-            margin-top: 20px;
-        }
-    </style>
+.wrap {
+  width:min(92vw,760px);
+  padding:30px 0;
+  position:relative;
+  z-index:2;
+}
+
+.top {
+  text-align:center;
+  font-size:12px;
+  letter-spacing:4px;
+  text-transform:uppercase;
+  color:#986b9d;
+  font-weight:900;
+  margin-bottom:17px;
+  animation:fadeDown 1s ease;
+}
+
+.card {
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  background:rgba(255,255,255,.72);
+  border:1px solid rgba(255,255,255,.9);
+  border-radius:35px;
+  padding:clamp(25px,6vw,58px);
+  box-shadow:0 25px 90px rgba(128,76,145,.2),
+             inset 0 0 30px rgba(255,255,255,.5);
+  text-align:center;
+  min-height:510px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+  transition:box-shadow .5s ease;
+}
+
+.card::before {
+  content:"";
+  position:absolute;
+  inset:-3px;
+  border-radius:inherit;
+  padding:3px;
+  background:linear-gradient(120deg,#ff8db8,#c4a4ff,#fff,#ff8db8);
+  background-size:300% 300%;
+  animation:borderGlow 6s linear infinite;
+  -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor;
+  mask-composite:exclude;
+  pointer-events:none;
+  z-index:-1;
+}
+
+@keyframes borderGlow {
+  0%{background-position:0% 50%}
+  100%{background-position:300% 50%}
+}
+
+.card::after {
+  content:"";
+  position:absolute;
+  width:250px;
+  height:250px;
+  border-radius:50%;
+  background:rgba(255,178,212,.15);
+  filter:blur(35px);
+  top:-130px;
+  right:-100px;
+  z-index:-1;
+}
+
+.tag {
+  border-radius:99px;
+  background:linear-gradient(100deg,#ffe0ed,#eee3ff);
+  color:#bd5085;
+  padding:10px 18px;
+  font-size:11px;
+  letter-spacing:1.5px;
+  font-weight:900;
+  box-shadow:0 5px 20px #e9a6c32b;
+}
+
+.emoji {
+  font-size:75px;
+  margin:18px 0 8px;
+  filter:drop-shadow(0 10px 12px #b87a9b35);
+  animation:emojiFloat 3s ease-in-out infinite;
+}
+
+@keyframes emojiFloat {
+  0%,100%{transform:translateY(0) rotate(-4deg)}
+  50%{transform:translateY(-13px) rotate(4deg)}
+}
+
+h1 {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(37px,8vw,65px);
+  line-height:1.1;
+  margin:17px 0 10px;
+  color:var(--deep-pink);
+  text-shadow:0 5px 25px #ff8db833;
+}
+
+h2 {
+  font-size:clamp(21px,5vw,34px);
+  margin:12px 0;
+  color:#805cc7;
+  font-weight:900;
+}
+
+p {
+  font-size:clamp(16px,2.7vw,19px);
+  line-height:1.8;
+  max-width:550px;
+  margin:10px auto;
+  color:#68546e;
+}
+
+button {
+  position:relative;
+  overflow:hidden;
+  border:0;
+  border-radius:99px;
+  padding:16px 30px;
+  font-family:inherit;
+  font-weight:900;
+  font-size:16px;
+  cursor:pointer;
+  color:white;
+  background:linear-gradient(110deg,#ff6f9f,#a076f6,#ff83b0);
+  background-size:200% 200%;
+  animation:buttonGlow 4s ease infinite;
+  box-shadow:0 12px 30px #bd70b54d;
+  margin-top:27px;
+  transition:transform .25s,box-shadow .25s;
+}
+
+@keyframes buttonGlow {
+  0%,100%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+}
+
+button:hover {
+  transform:translateY(-5px) scale(1.04);
+  box-shadow:0 17px 38px #bd70b566;
+}
+
+button:active {transform:scale(.96)}
+
+button::after {
+  content:"";
+  position:absolute;
+  top:-50%;
+  left:-100%;
+  width:60%;
+  height:200%;
+  transform:rotate(25deg);
+  background:rgba(255,255,255,.3);
+  transition:left .6s;
+}
+
+button:hover::after {left:150%}
+
+.small {
+  font-size:13px;
+  color:#987c9a;
+  margin-top:20px;
+}
+
+.progress {
+  display:flex;
+  gap:8px;
+  justify-content:center;
+  margin:20px 0;
+}
+
+.dot {
+  height:7px;
+  width:22px;
+  border-radius:20px;
+  background:#ffffffa6;
+  transition:all .4s ease;
+}
+
+.dot.on {
+  width:34px;
+  background:linear-gradient(90deg,#ed5795,#9874f5);
+  box-shadow:0 0 12px #d85d99;
+}
+
+.final h1 {
+  font-size:clamp(44px,10vw,82px);
+  background:linear-gradient(90deg,#ed5795,#9165e8,#ff8caa);
+  background-size:200% auto;
+  background-clip:text;
+  -webkit-background-clip:text;
+  color:transparent;
+  animation:rainbowText 3s linear infinite;
+}
+
+@keyframes rainbowText {
+  to{background-position:200% center}
+}
+
+.signature {
+  margin-top:25px;
+  font-weight:900;
+  color:#b65c91;
+}
+
+.hidden {display:none!important}
+
+.page-in {
+  animation:pageIn .65s cubic-bezier(.2,.8,.2,1) both;
+}
+
+@keyframes pageIn {
+  from{opacity:0;transform:translateY(25px) scale(.97);filter:blur(5px)}
+  to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}
+}
+
+.float {
+  position:fixed;
+  pointer-events:none;
+  z-index:1;
+  animation:rise linear infinite;
+  opacity:.65;
+  user-select:none;
+}
+
+@keyframes rise {
+  from{transform:translateY(110vh) rotate(0deg)}
+  to{transform:translateY(-15vh) rotate(360deg)}
+}
+
+.sparkle {
+  position:fixed;
+  pointer-events:none;
+  z-index:5;
+  animation:sparklePop .8s ease-out forwards;
+}
+
+@keyframes sparklePop {
+  0%{transform:scale(0) rotate(0);opacity:0}
+  50%{transform:scale(1.5) rotate(100deg);opacity:1}
+  100%{transform:scale(0) rotate(180deg);opacity:0}
+}
+
+.final .emoji {
+  animation:celebrate 1.2s ease-in-out infinite;
+}
+
+@keyframes celebrate {
+  0%,100%{transform:scale(1) rotate(-5deg)}
+  50%{transform:scale(1.2) rotate(5deg)}
+}
+
+
+@media(max-width:500px) {
+  .card{min-height:490px;border-radius:26px}
+  .wrap{padding:25px 0 75px}
+  .emoji{font-size:65px}
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    scroll-behavior:auto!important;
+  }
+}
+</style>
 </head>
+
 <body>
 
-    <h1>KYA SANU KE PASS <br> DIMAG HAI? 🧠</h1>
+<div id="floats"></div>
 
-    <button id="yesBtn">YES ✅</button>
-    <button id="noBtn" onclick="confess()">NO ❌</button>
+<main class="wrap">
+  <div class="top">✦ a tiny website • a very big wish ✦</div>
+  <div class="progress" id="progress"></div>
 
-    <div id="memeOverlay">
-        <img src="https://media.giphy.com/media/d3mlE7uhX8KFgEmY/giphy.gif" alt="Thinking Meme">
-        <h2>SAHI KAHA! NO BRAIN DETECTED! 😂</h2>
-        <button onclick="location.reload()" style="position:static; margin-top:30px; background:white; color:black; border: 3px solid #000;">TRY AGAIN</button>
-    </div>
+  <section class="card" id="page">
+    <div class="tag" id="tag">TOP SECRET MESSAGE</div>
+    <div class="emoji" id="emoji">💌</div>
+    <h1 id="heading">Sanu Jiiii!</h1>
+    <h2 id="sub"></h2>
+    <p id="message">This little surprise has been made especially for you.</p>
+    <button id="next" onclick="nextPage()">Open your surprise ✨</button>
+    <div class="small" id="foot">P.S. No exam stress allowed inside this website.</div>
+  </section>
 
-    <script>
-        const yesBtn = document.getElementById('yesBtn');
+  <p class="small" style="text-align:center">
+    Made with lots of good wishes and love💗
+  </p>
+</main>
 
-        function moveButton() {
-            const padding = 60;
-            const screenWidth = window.innerWidth;
-            const screenHeight = window.innerHeight;
-            
-            const btnWidth = yesBtn.offsetWidth;
-            const btnHeight = yesBtn.offsetHeight;
 
-            // Strict boundary math
-            let randomX = Math.floor(Math.random() * (screenWidth - btnWidth - (padding * 2))) + padding;
-            let randomY = Math.floor(Math.random() * (screenHeight - btnHeight - (padding * 2))) + padding;
+<script>
+const pages = [
+{
+tag:"TOP SECRET MESSAGE",
+emoji:"💌",
+h:"Sanu Jiiii!",
+sub:"This is not a normal good-luck message…",
+m:"It's a whole little mission made for one special girl. To make that girl happy and motivate her in a different way. You are going to do better than your overthinking says.",
+b:"Next surprise →",
+f:"Please Smile first. Panic later. Actually, don't panic."
+},
+{
+tag:"CHAPTER 01 • THE GHADI",
+emoji:"⏰",
+h:"Oye meri pyari Ghadi!",
+sub:"Time is ticking… but no need to race!",
+m:"You keep checking the time like the clock is going to write the exam for you 😂. Use your time wisely, take small breaks, drink water, and remember: one question at a time.",
+b:"Okay, next 😂",
+f:"Clock says: stop scrolling and go conquer that paper."
+},
+{
+tag:"CHAPTER 02 • THE BRAIN",
+emoji:"🧠",
+h:"Brain-less madam!",
+sub:"A tiny clarification…",
+m:"I call you brain-less just to tease you. But honestly, you've got a brain full of potential. Trust what you've studied. If one answer doesn't come to mind, don't declare your brain missing-and-found. Breathe and try again!",
+b:"Show me more 💗",
+f:"Your brain is officially NOT on leave."
+},
 
-            yesBtn.style.left = randomX + 'px';
-            yesBtn.style.top = randomY + 'px';
-            
-            // Add a little tilt
-            yesBtn.style.transform = `rotate(${Math.random() * 20 - 10}deg)`;
-        }
+{
+  tag:"CHAPTER 03 • THE DRAMA QUEEN",
+  emoji:"🎭",
+  h:"Oye Drama Queen!",
+  sub:"A little award ceremony 😂",
+  m:"For overthinking every small question, panicking before the exam, and acting like the entire medical syllabus is personally attacking you… congratulations! 🏆 But jokes apart, you are stronger and smarter than you think. Stop doubting yourself, future doctor!",
+  b:"Show me more 💗",
+  f:"Award: World's cutest overthinker. Lifetime achievement unlocked. 😂"
+},
 
-        yesBtn.addEventListener('mouseover', moveButton);
-        yesBtn.addEventListener('touchstart', (e) => {
-            e.preventDefault(); 
-            moveButton();
-        });
+{
+tag:"CHAPTER 04 • YOUR FUTURE",
+emoji:"🩺",
+h:"Imagine this moment…",
+sub:"After the final exam…",
+m:"The last paper is done. The stress is gone. You walk out with that relieved smile. And ahead of you is a brand-new chapter—your dream, your hard work, and the title you've been working towards.",
+b:"I'm ready for the big reveal 😭",
+f:"This is the part where you start believing in yourself."
+},
+{
+tag:"THE BIGGEST SURPRISE",
+emoji:"🎓",
+h:"DR. SANU JI!",
+sub:"Coming soon… and it will suit you SO well.",
+m:"One day, someone will call you “Doctor” and you'll smile because you'll remember every late night, every difficult chapter, every nervous moment, and every time you chose not to give up. Keep going, future Dr. Sanu. This is just one more step.",
+b:"Celebrate your future 🎉",
+f:"Your future patients are worried already but its ok😂.",
+final:true
+},
+{
+tag:"A NOTE FROM YOUR KD JI",
+emoji:"💗",
+h:"All the very best, Sanu Ji!",
+sub:"I'm genuinely rooting for you.",
+m:"Go into that exam hall with a calm mind and confidence. Read carefully, manage your time, and give it your best shot. No matter what, I'm proud of you. Now go make everyone proud too.",
+b:"Replay the surprise ↻",
+f:"With lots of wishes, teasing, and support — Kedar ❤️",
+final:true
+}
+];
 
-        function confess() {
-            document.getElementById('memeOverlay').style.display = 'flex';
-        }
-    </script>
+let index = 0;
+
+function render() {
+  const p = pages[index];
+
+  const card = document.getElementById('page');
+  card.classList.remove('page-in');
+  void card.offsetWidth;
+
+  document.getElementById('tag').textContent = p.tag;
+  document.getElementById('emoji').textContent = p.emoji;
+  document.getElementById('heading').textContent = p.h;
+  document.getElementById('sub').textContent = p.sub;
+  document.getElementById('message').textContent = p.m;
+  document.getElementById('next').textContent = p.b;
+  document.getElementById('foot').textContent = p.f;
+
+  card.classList.toggle('final',!!p.final);
+  card.classList.add('page-in');
+
+  document.getElementById('progress').innerHTML =
+    pages.map((_,i) =>
+      `<span class="dot ${i<=index?'on':''}"></span>`
+    ).join('');
+
+  if(index===5) {
+    setTimeout(confetti,300);
+    setTimeout(confetti,1000);
+    setTimeout(confetti,1800);
+    bigCelebration();
+  }
+}
+
+function nextPage() {
+  if(index===pages.length-1) {
+    index=0;
+    render();
+    return;
+  }
+
+  index++;
+  render();
+}
+
+function confetti() {
+  const symbols = ['✨','💗','🎉','🌸','⭐','💖','🎀','💕'];
+
+  for(let i=0;i<90;i++) {
+    const e=document.createElement('div');
+    e.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+
+    e.style.cssText=`
+      position:fixed;
+      left:${Math.random()*100}vw;
+      top:-40px;
+      font-size:${15+Math.random()*25}px;
+      z-index:30;
+      pointer-events:none;
+      transition:transform ${2+Math.random()*2}s cubic-bezier(.2,.8,.3,1),
+                 opacity 3s ease;
+    `;
+
+    document.body.appendChild(e);
+
+    requestAnimationFrame(()=>{
+      e.style.transform=`translate(${Math.random()*160-80}px,110vh) rotate(${Math.random()*900}deg)`;
+      e.style.opacity='0';
+    });
+
+    setTimeout(()=>e.remove(),4500);
+  }
+}
+
+function bigCelebration() {
+  const card=document.getElementById('page');
+  card.animate([
+    {transform:'scale(1)'},
+    {transform:'scale(1.025)'},
+    {transform:'scale(1)'}
+  ],{duration:700,easing:'ease-out'});
+}
+
+function createFloats() {
+  const container=document.getElementById('floats');
+  const symbols=['♡','✦','🌸','✨','💗','⭐'];
+
+  for(let i=0;i<24;i++) {
+    const e=document.createElement('span');
+    e.className='float';
+    e.textContent=symbols[i%symbols.length];
+    e.style.left=Math.random()*100+'vw';
+    e.style.animationDelay=(-Math.random()*10)+'s';
+    e.style.animationDuration=(7+Math.random()*10)+'s';
+    e.style.fontSize=(14+Math.random()*23)+'px';
+    container.appendChild(e);
+  }
+}
+
+function sparkle(event) {
+  const e=document.createElement('span');
+  e.className='sparkle';
+  e.textContent='✨';
+  e.style.left=event.clientX+'px';
+  e.style.top=event.clientY+'px';
+  e.style.fontSize='25px';
+  document.body.appendChild(e);
+  setTimeout(()=>e.remove(),900);
+}
+
+document.addEventListener('click',event=>{
+  if(event.target.closest('button')) sparkle(event);
+});
+
+let musicPlaying=false;
+
+function toggleMusic() {
+  const music=document.getElementById('music');
+  const btn=document.getElementById('musicBtn');
+
+  if(!musicPlaying) {
+    music.play().then(()=>{
+      musicPlaying=true;
+      btn.textContent='♫ Music: ON';
+    }).catch(()=>{
+      btn.textContent='Add music.mp3 first';
+    });
+  } else {
+    music.pause();
+    musicPlaying=false;
+    btn.textContent='♫ Music: OFF';
+  }
+}
+
+createFloats();
+render();
+</script>
+
 </body>
 </html>
-
